@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria Digital Puerto Montt</title>
+<meta name="description" content="Plataforma de patrimonio digital y realidad aumentada para Puerto Montt. Propuesta del CRTIC – Plataforma Sur.">
+<meta name="theme-color" content="#0E2A3B">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Inicio"><span class="dot"></span>Memoria Digital <b>Puerto Montt</b></a>
+  <nav class="links" aria-label="Secciones">
+    <a href="#idea">La idea</a><a href="#hitos">Hitos</a><a href="#programa">Programa</a><a href="#etapas">Etapas</a>
+  </nav>
+  <a class="cta" href="app/">Probar la demo</a>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="bay" aria-label="Escena 3D de la bahía de Puerto Montt con la ciudad, la Isla Tenglo y los cinco hitos"></canvas>
+  <div class="labels" id="labels"></div>
+  <div class="hero-copy">
+    <p class="kicker">Propuesta CRTIC – Plataforma Sur · Programa piloto</p>
+    <h1>Puerto Montt, una ciudad que construye su <em>memoria digital</em></h1>
+    <p class="lede">Una plataforma de realidad aumentada para recorrer cinco hitos de la historia de la ciudad, y un equipo local que forma a niñas, niños y jóvenes para seguir creándola.</p>
+    <div class="actions"><a class="btn pri" href="app/">Probar la demo</a><a class="btn ghost" href="#idea">Ver la propuesta</a></div>
+  </div>
+  <p class="scroll-hint" aria-hidden="true">Desliza</p>
+</section>
+
+<section class="band paper" id="idea">
+  <div class="wrap">
+    <p class="kicker dark">La iniciativa</p>
+    <p class="statement reveal">Nuevas formas de <mark>conocer, recorrer y reconocer</mark> el patrimonio de Puerto Montt desde un teléfono, y las capacidades locales para que la plataforma <mark>siga creciendo</mark>.</p>
+    <div class="two">
+      <article class="line reveal">
+        <span class="num">Línea 1</span>
+        <h3>Piloto de realidad aumentada</h3>
+        <p>Experiencias digitales en cinco hitos históricos y patrimoniales: relatos, reconstrucciones en 3D, personajes y desafíos que se activan en el lugar.</p>
+        <p class="res">Resultado: una primera versión funcional con cinco experiencias.</p>
+      </article>
+      <article class="line reveal teal">
+        <span class="num">Línea 2</span>
+        <h3>Formación de mentores y técnicos</h3>
+        <p>Personas que luego enseñan y acompañan a estudiantes de colegios de la comuna para que creen nuevos contenidos y amplíen la plataforma.</p>
+        <p class="res">Resultado: un equipo local que la mantiene y la hace crecer.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="hitos">
+  <div class="wrap">
+    <p class="kicker">Los cinco hitos del piloto</p>
+    <h2 class="reveal">Un primer recorrido por la memoria de la ciudad</h2>
+  </div>
+  <div class="split">
+    <div class="steps" id="steps"></div>
+    <div class="viewer">
+      <div class="stage">
+        <canvas id="hitoGL" aria-label="Modelo 3D del hito seleccionado. Arrastra para girarlo."></canvas>
+        <div class="stage-top"><span id="stageName"></span><span class="hint">Arrastra para girar</span></div>
+        <div class="chips" id="chips" role="group" aria-label="Partes del modelo"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="programa">
+  <div class="wrap">
+    <p class="kicker dark">Componentes del programa</p>
+    <h2 class="reveal">Una herramienta, un equipo y una comunidad creadora</h2>
+    <div class="three">
+      <article class="comp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M20 22l4-3 4 3v6l-4 3-4-3z"/></svg>
+        <h3>1 · La plataforma</h3>
+        <ul><li>Mapa con los hitos patrimoniales</li><li>Experiencias de RA en cada lugar</li><li>Edificios, personajes y escenarios en 3D</li><li>Fotografías, relatos y audiovisuales</li><li>Desafíos para descubrir contenidos</li></ul>
+      </article>
+      <article class="comp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="15" r="6"/><circle cx="33" cy="15" r="6"/><path d="M6 40c0-7 5-12 11-12s11 5 11 12M22 40c0-7 5-12 11-12s9 5 9 12"/></svg>
+        <h3>2 · Mentores y técnicos</h3>
+        <p><b>Mentores</b> acompañan a los estudiantes a transformar ideas en experiencias. <b>Técnicos</b> desarrollan contenidos y mantienen la plataforma.</p>
+        <ul><li>Realidad aumentada y modelado 3D</li><li>Experiencias interactivas y videojuegos</li><li>Relatos patrimoniales</li><li>Metodologías para enseñar</li></ul>
+      </article>
+      <article class="comp reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 18l20-10 20 10-20 10z"/><path d="M12 22v10c0 4 6 7 12 7s12-3 12-7V22"/></svg>
+        <h3>3 · Estudiantes creadores</h3>
+        <p>Talleres en colegios para investigar las historias de sus barrios, crear objetos 3D y pequeñas experiencias de RA, y proponer nuevos lugares.</p>
+        <p class="small">Todo contenido pasa por revisión y validación antes de sumarse.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="ciclo">
+  <div class="wrap cycle-wrap">
+    <div>
+      <p class="kicker">Cómo crece y se mantiene</p>
+      <h2 class="reveal">Una metodología que queda instalada en la ciudad</h2>
+      <p class="lede">El proyecto no termina con la entrega de la primera experiencia. Cada vuelta del ciclo suma barrios, historias y personas.</p>
+    </div>
+    <div class="cycle" aria-label="Ciclo de cuatro momentos">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="140" class="ring"/>
+        <circle r="9" class="runner"><animateMotion dur="8s" repeatCount="indefinite" path="M200 60 A140 140 0 1 1 199.9 60"/></circle>
+      </svg>
+      <div class="node n1"><b>1</b><span>Desarrollo inicial</span><small>CRTIC crea la plataforma y 5 experiencias</small></div>
+      <div class="node n2"><b>2</b><span>Formación</span><small>Mentores y técnicos locales</small></div>
+      <div class="node n3"><b>3</b><span>Creación</span><small>Talleres con estudiantes</small></div>
+      <div class="node n4"><b>4</b><span>Ampliación</span><small>Contenidos revisados se suman</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="etapas">
+  <div class="wrap">
+    <p class="kicker dark">Metodología</p>
+    <h2 class="reveal">Siete meses, seis etapas</h2>
+    <ol class="timeline">
+      <li class="reveal"><span>01</span><h3>Investigación y diseño</h3><p>Selección de hitos, recopilación de información y definición de contenidos.</p></li>
+      <li class="reveal"><span>02</span><h3>Diseño de la experiencia</h3><p>Cómo funcionará la plataforma y cómo se presentarán las historias.</p></li>
+      <li class="reveal"><span>03</span><h3>Contenidos y plataforma</h3><p>Producción de recursos digitales, programación y desarrollo.</p></li>
+      <li class="reveal"><span>04</span><h3>Pruebas e implementación</h3><p>Revisión, ajustes y puesta en marcha de la primera versión.</p></li>
+      <li class="reveal"><span>05</span><h3>Formación</h3><p>Talleres y capacitación de mentores y técnicos.</p></li>
+      <li class="reveal"><span>06</span><h3>Experiencia educativa</h3><p>Primeros talleres con estudiantes, resultados y transferencia.</p></li>
+    </ol>
+    <p class="small">La duración de cada etapa y el número de colegios participantes se definirán según el alcance del programa.</p>
+  </div>
+</section>
+
+<section class="band night" id="resultados">
+  <div class="wrap">
+    <p class="kicker">Al cierre del piloto</p>
+    <h2 class="reveal">Lo que Puerto Montt tendrá</h2>
+    <div class="results">
+      <div class="reveal"><b>1</b>Plataforma de patrimonio digital con realidad aumentada</div>
+      <div class="reveal"><b>5</b>Experiencias en los hitos seleccionados</div>
+      <div class="reveal"><b>3D</b>Modelos y contenidos audiovisuales de la ciudad</div>
+      <div class="reveal"><b>◎</b>Una herramienta para recorrer lugares desde el móvil</div>
+      <div class="reveal"><b>+</b>Mentores y técnicos locales capacitados</div>
+      <div class="reveal"><b>↻</b>Metodología de talleres de creación digital</div>
+      <div class="reveal"><b>★</b>Primera experiencia de formación con estudiantes</div>
+      <div class="reveal"><b>✦</b>Nuevos contenidos creados en los talleres</div>
+      <div class="reveal"><b>¶</b>Documentación para mantener y ampliar la plataforma</div>
+    </div>
+    <div class="values">
+      <span>Patrimonio</span><span>Educación</span><span>Participación ciudadana</span><span>Desarrollo de capacidades</span><span>Innovación cultural</span><span>Proyección territorial</span>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="crtic">
+  <div class="wrap crtic">
+    <div>
+      <p class="kicker dark">Por qué el CRTIC</p>
+      <p class="big-num"><span id="counter" data-to="1700">0</span>+</p>
+      <p class="lede dark">certificaciones en formación tecnológica en cinco años, a través de la Plataforma Sur.</p>
+    </div>
+    <ul class="checks">
+      <li>Realidad virtual, realidad aumentada, videojuegos y contenidos digitales</li>
+      <li>Modelado 3D, motores gráficos y tecnologías emergentes</li>
+      <li>Experiencias que integran tecnología y contenidos culturales</li>
+      <li>Trabajo territorial con instituciones, universidades y comunidades</li>
+      <li>Transferencia de conocimiento para instalar capacidades locales</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band deep" id="demo">
+  <div class="wrap demo">
+    <div>
+      <p class="kicker">Pruébalo ahora</p>
+      <h2>Así se vería la app</h2>
+      <p class="lede">Mapa de hitos, relatos del guía, modelos 3D, realidad aumentada y desafíos con insignias. En el teléfono puedes ver los modelos sobre la cámara y, en Android compatible, ponerlos en el suelo con RA real.</p>
+      <div class="actions"><a class="btn pri" href="app/">Abrir la demo a pantalla completa</a></div>
+      <p class="small light">Contenidos de muestra, por validar con la Corporación Cultural de Puerto Montt.</p>
+    </div>
+    <div class="phone"><iframe src="app/?embed=1" allow="camera; xr-spatial-tracking; accelerometer; gyroscope" title="Demo de la app Memoria Digital" loading="lazy"></iframe></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p><b>Memoria Digital Puerto Montt</b> · Propuesta del CRTIC – Plataforma Sur para la Corporación Cultural y la Municipalidad de Puerto Montt.</p>
+  <p class="small light">Prototipo de demostración. Contenidos de muestra.</p>
+</footer>
+
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memoria Digital · App</title>
+<meta name="theme-color" content="#0E2A3B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/app.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+</head>
+<body>
+<main class="device" id="device">
+
+  <!-- INICIO -->
+  <section class="screen" id="s-home" aria-label="Inicio">
+    <div class="home-art" aria-hidden="true">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+        <g fill="none" stroke="#3E9C93" stroke-width="1.5" opacity=".55"><circle cx="300" cy="70" r="40"/><circle cx="300" cy="70" r="80"/><circle cx="300" cy="70" r="120"/></g>
+        <circle cx="300" cy="70" r="12" fill="#E07A3F"/>
+        <path d="M0 190 L60 130 L110 175 L170 110 L240 180 L300 140 L400 200 L400 300 L0 300Z" fill="#163C52"/>
+        <path d="M0 230 C80 215 160 240 240 225 S360 215 400 228 L400 300 L0 300Z" fill="#1F5168"/>
+        <path d="M90 262 C140 246 220 248 270 262 C230 276 140 278 90 262Z" fill="#2F6F5E"/>
+      </svg>
+    </div>
+    <div class="home-copy">
+      <p class="eyebrow">Memoria Digital · Puerto Montt</p>
+      <h1>Una ciudad que se cuenta</h1>
+      <p class="muted">Recorre cinco hitos, mira su historia en 3D y realidad aumentada, y gana insignias.</p>
+    </div>
+    <div class="progress" aria-live="polite">
+      <div class="row"><span>Tu recorrido</span><b id="pText">0 de 5 insignias</b></div>
+      <div class="bar"><i id="pBar"></i></div>
+    </div>
+    <ol class="hlist" id="hList"></ol>
+    <div class="home-actions">
+      <a class="btn pri" href="#mapa">Abrir el mapa</a>
+      <a class="btn line" href="#ra-monte-verde">Probar la realidad aumentada</a>
+    </div>
+  </section>
+
+  <!-- MAPA -->
+  <section class="screen" id="s-map" aria-label="Mapa de hitos">
+    <div class="map" id="map">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="100" height="100" fill="#ECE6D9"/>
+        <g stroke="#FBFAF6" stroke-width="1.6" fill="none" stroke-linecap="round">
+          <path d="M-5 38 C 25 36, 60 40, 105 34"/><path d="M30 0 L 36 58"/><path d="M62 0 L 58 56"/><path d="M-5 22 C 30 18, 70 24, 105 16"/><path d="M10 48 L 48 46"/>
+        </g>
+        <path d="M86 52 C 90 40, 94 28, 105 20" stroke="#E07A3F" stroke-width="1.2" stroke-dasharray="2.4 1.8" fill="none"/>
+        <rect x="40" y="41" width="9" height="7" rx="1" fill="#D9CDB4"/>
+        <path d="M-5 58 C 20 54, 40 60, 60 56 S 90 50, 105 54 L105 105 L-5 105Z" fill="#9CC5CF"/>
+        <path d="M-5 60 C 20 56, 40 62, 60 58 S 90 52, 105 56" stroke="#CDBE9C" stroke-width="1.2" fill="none"/>
+        <path d="M30 72 C 42 64, 62 64, 74 72 C 64 80, 42 81, 30 72Z" fill="#C9D7B8" stroke="#8FB08A" stroke-width=".5"/>
+        <g font-family="Inter,Arial" font-size="2.6" fill="#4A5866"><text x="6" y="94">Seno de Reloncaví</text><text x="88" y="30">Ruta 7</text><text x="44" y="78">Isla Tenglo</text><text x="41" y="52">Plaza</text></g>
+      </svg>
+      <div class="pins" id="pins"></div>
+      <span class="me" style="left:56%;top:31%" role="img" aria-label="Tu ubicación (simulada)"></span>
+    </div>
+    <div class="topbar"><a class="round" href="#inicio" aria-label="Volver al inicio"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><span class="pill">5 hitos · Puerto Montt</span><span class="spacer"></span></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <!-- FICHA -->
+  <section class="screen light" id="s-card" aria-label="Ficha del hito">
+    <div class="card-hero" id="cardHero"></div>
+    <div class="topbar"><a class="round lightbg" href="#mapa" aria-label="Volver al mapa"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><span class="spacer"></span><span class="pill done" id="cardBadge" hidden>Insignia ganada</span></div>
+    <div class="card-body" id="cardBody"></div>
+  </section>
+
+  <!-- RA -->
+  <section class="screen ar" id="s-ar" aria-label="Realidad aumentada">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="ar-stage" id="arStage"></div>
+    <div class="topbar"><a class="round darkbg" id="arBack" href="#mapa" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></a><span class="pill dark" id="arTitle"></span><button class="round darkbg" id="arSpeak" aria-label="Escuchar al guía"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg></button></div>
+    <div class="bubble" id="bubble"><span class="av">A</span><p id="guideText"></p></div>
+    <p class="ar-hint" id="arHint"></p>
+    <div class="ar-panel">
+      <div class="modes" role="group" aria-label="Modo de visualización">
+        <button data-mode="3d" aria-pressed="true">3D</button>
+        <button data-mode="cam" aria-pressed="false">Cámara</button>
+        <button data-mode="xr" aria-pressed="false" id="xrBtn" hidden>RA en el suelo</button>
+      </div>
+      <div class="parts" id="parts" role="group" aria-label="Partes del modelo"></div>
+      <div class="ar-actions">
+        <a class="round mid" id="toCard" href="#" aria-label="Ver la ficha"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></a>
+        <button class="shutter" id="shot" aria-label="Tomar foto"></button>
+        <a class="round mid" id="toQuiz" href="#" aria-label="Ir al desafío"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg></a>
+      </div>
+    </div>
+    <div class="xr-overlay" id="xrOverlay" hidden>
+      <p class="pill dark" id="xrMsg">Mueve el teléfono para detectar el suelo</p>
+      <button class="btn pri" id="xrExit">Salir de la RA</button>
+    </div>
+  </section>
+
+  <!-- DESAFÍO -->
+  <section class="screen light" id="s-quiz" aria-label="Desafío">
+    <div class="quiz-head"><a class="round lightbg" id="quizBack" href="#" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a><p class="eyebrow dark" id="qTag"></p></div>
+    <div class="qprog" id="qProg"></div>
+    <h2 id="qText"></h2>
+    <div class="opts" id="qOpts"></div>
+    <p class="qfeed" id="qFeed" aria-live="polite"></p>
+    <div class="badges"><p class="h">Tu colección de insignias</p><div class="bgs" id="bgs"></div></div>
+    <div class="students"><span class="sq"></span><p><b>Próximamente, creado por estudiantes:</b> nuevos hitos hechos en los talleres de los colegios de la comuna.</p></div>
+    <a class="btn pri" id="qNext" href="#mapa">Volver al mapa</a>
+  </section>
+
+  <!-- FINAL -->
+  <section class="screen" id="s-final" aria-label="Recorrido completo">
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div class="final">
+      <p class="eyebrow">Recorrido completo</p>
+      <h1>Ganaste las cinco insignias</h1>
+      <p class="muted">Desbloqueaste el relato final: Puerto Montt es una historia que se sigue escribiendo, y ahora tú también puedes contarla.</p>
+      <div class="bgs big" id="bgsFinal"></div>
+      <a class="btn pri" href="#inicio">Volver al inicio</a>
+      <button class="btn line" id="reset">Reiniciar recorrido</button>
+    </div>
+  </section>
+
+  <div class="modal" id="photo" hidden role="dialog" aria-modal="true" aria-label="Foto tomada">
+    <div class="modal-box"><img id="photoImg" alt="Foto con el modelo del hito"><div class="row2"><a class="btn pri" id="photoSave" download="memoria-digital.png">Guardar foto</a><button class="btn line dark" id="photoShare">Compartir</button></div><button class="btn ghost" id="photoClose">Cerrar</button></div>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+</main>
+<p class="note-out">Contenidos de muestra, por validar con la Corporación Cultural de Puerto Montt.</p>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
